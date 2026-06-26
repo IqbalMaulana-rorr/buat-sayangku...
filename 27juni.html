@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Monthsary, Sayang! 🌸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Sacramento&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff3f3 0%, #ffe3e8 50%, #ffd3da 100%);
+            overflow-x: hidden;
+        }
+        .font-cursive {
+            font-family: 'Sacramento', cursive;
+        }
+        /* Custom Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(244, 63, 94, 0.1);
+        }
+        /* Animasi Kelopak Bunga */
+        #petal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Keyframes Animasi Bunga Mekar */
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .bloom-effect {
+            animation: bloom 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        /* Floating Animation */
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .float-animation {
+            animation: floating 4s ease-in-out infinite;
+        }
+        /* Custom scrollbar untuk surat cinta */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(244, 63, 94, 0.3);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col items-center justify-center p-4 selection:bg-pink-200">
+
+    <canvas id="petal-canvas"></canvas>
+
+    <button id="music-toggle" class="fixed top-4 right-4 z-50 p-3 bg-white/80 backdrop-blur-md rounded-full border border-pink-100 shadow-md hover:bg-pink-50 transition-all flex items-center justify-center text-pink-600 focus:outline-none">
+        <i data-lucide="music" class="w-6 h-6 animate-pulse"></i>
+        <span class="text-xs font-semibold ml-2 hidden md:inline">Putar Musik Box</span>
+    </button>
+
+    <main class="w-full max-w-lg z-10 my-4">
+        
+        <div id="page-welcome" class="glass-card rounded-3xl p-8 text-center transition-all duration-700 transform scale-100">
+            <div class="relative inline-block mb-4">
+                <span class="absolute -top-3 -right-3 flex h-4 w-4">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-4 w-4 bg-pink-500"></span>
+                </span>
+                <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center text-pink-500 mx-auto">
+                    <i data-lucide="heart" class="w-10 h-10 fill-pink-500 animate-bounce"></i>
+                </div>
+            </div>
+            
+            <h2 class="text-xs font-semibold tracking-widest text-pink-500 uppercase mb-2">Pesan Rahasia Spesial</h2>
+            <h1 class="text-4xl md:text-5xl font-cursive text-pink-700 font-bold mb-4">Hai Sayangku...</h1>
+            
+            <p class="text-gray-600 text-sm md:text-base leading-relaxed mb-6">
+                Hari ini ada satu tanggal yang sangat berarti buat aku dan kamu hihihi. Sebelum kita masuk ke suratnya, aku mau kamu melakukan sesuatu yang seru dulu. Mau tahu apa?
+            </p>
+
+            <div class="bg-pink-50/80 rounded-2xl p-4 border border-pink-100 mb-8 text-xs text-pink-700 font-medium flex items-center gap-3">
+                <i data-lucide="sparkles" class="w-5 h-5 shrink-0 text-pink-500"></i>
+                <span>Tips: Sebaiknya aktifkan suara atau tombol "Putar Musik Box" di atas agar suasananya semakin manis! ✨</span>
+            </div>
+
+            <button onclick="goToPage('page-game1')" class="w-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg shadow-pink-200 transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2">
+                <span>Buka Kejutan</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+
+        <div id="page-game1" class="glass-card rounded-3xl p-6 md:p-8 text-center hidden opacity-0 transition-all duration-700 transform translate-y-10">
+            <h2 class="text-xs font-semibold tracking-widest text-pink-500 uppercase mb-1">MINI GAME 1</h2>
+            <h1 class="text-3xl font-cursive text-pink-700 font-bold mb-2">Buket Thumbelina Spesialmu</h1>
+            <p class="text-xs md:text-sm text-gray-600 mb-6">
+                Aku tahu kamu suka banget sama bunga Thumbelina. Yuk, bantu aku <span class="text-pink-600 font-semibold">merangkai buket bunga ini</span> dengan menekan bunga-bunga di bawah ini ya!
+            </p>
+
+            <div class="relative w-full h-64 bg-white/50 rounded-2xl border-2 border-dashed border-pink-200 flex items-center justify-center overflow-hidden shadow-inner mb-6 float-animation">
+                <div class="absolute bottom-4 z-10 w-32 h-32 flex flex-col items-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                        <polygon points="20,10 80,10 50,90" fill="#fbc4ab" stroke="#f0a582" stroke-width="2"/>
+                        <polygon points="10,0 90,0 50,90" fill="#fcd5c1" opacity="0.8"/>
+                        <path d="M 35 45 Q 50 55 65 45" fill="none" stroke="#f43f5e" stroke-width="4"/>
+                        <circle cx="50" cy="50" r="5" fill="#f43f5e"/>
+                        <path d="M 50 50 Q 30 70 20 65" fill="none" stroke="#f43f5e" stroke-width="3"/>
+                        <path d="M 50 50 Q 70 70 80 65" fill="none" stroke="#f43f5e" stroke-width="3"/>
+                    </svg>
+                </div>
+
+                <div id="bouquet-flowers-container" class="absolute inset-0 z-20"></div>
+
+                <div id="bouquet-placeholder" class="absolute text-center px-4 pointer-events-none z-0">
+                    <i data-lucide="flower-2" class="w-12 h-12 text-pink-300 mx-auto mb-2 animate-pulse"></i>
+                    <p class="text-xs text-pink-400 font-medium">Ketuk kelopak bunga warna-warni di bawah untuk mulai mengisi buket!</p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center text-xs font-semibold text-pink-600 mb-4 px-1">
+                <span id="progress-text">Bunga terkumpul: 0/6</span>
+                <span id="hint-text" class="text-gray-400 italic">Ketuk salah satu bunga di bawah...</span>
+            </div>
+            
+            <div class="w-full bg-pink-100 rounded-full h-2 mb-6 overflow-hidden">
+                <div id="bouquet-progress" class="bg-gradient-to-r from-pink-400 to-rose-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-3 mb-6">
+                <button onclick="addFlower('pink-dark', '#f43f5e', '#fda4af')" class="flower-btn p-2 bg-white rounded-xl border border-pink-100 hover:border-pink-300 shadow-sm transition-all focus:outline-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="25" fill="#f43f5e"/><circle cx="50" cy="50" r="15" fill="#fda4af"/><circle cx="50" cy="50" r="8" fill="#fef08a"/></svg>
+                </button>
+                <button onclick="addFlower('orange', '#fb923c', '#fed7aa')" class="flower-btn p-2 bg-white rounded-xl border border-pink-100 hover:border-pink-300 shadow-sm transition-all focus:outline-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="25" fill="#fb923c"/><circle cx="50" cy="50" r="15" fill="#fed7aa"/><circle cx="50" cy="50" r="8" fill="#fef08a"/></svg>
+                </button>
+                <button onclick="addFlower('yellow', '#facc15', '#fef08a')" class="flower-btn p-2 bg-white rounded-xl border border-pink-100 hover:border-pink-300 shadow-sm transition-all focus:outline-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="25" fill="#facc15"/><circle cx="50" cy="50" r="15" fill="#fef9c3"/><circle cx="50" cy="50" r="8" fill="#fb923c"/></svg>
+                </button>
+                <button onclick="addFlower('purple', '#c084fc', '#e9d5ff')" class="flower-btn p-2 bg-white rounded-xl border border-pink-100 hover:border-pink-300 shadow-sm transition-all focus:outline-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="25" fill="#c084fc"/><circle cx="50" cy="50" r="15" fill="#e9d5ff"/><circle cx="50" cy="50" r="8" fill="#fef08a"/></svg>
+                </button>
+                <button onclick="addFlower('coral', '#f87171', '#fecaca')" class="flower-btn p-2 bg-white rounded-xl border border-pink-100 hover:border-pink-300 shadow-sm transition-all focus:outline-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="25" fill="#f87171"/><circle cx="50" cy="50" r="15" fill="#fecaca"/><circle cx="50" cy="50" r="8" fill="#fef08a"/></svg>
+                </button>
+                <button onclick="addFlower('pink-light', '#f472b6', '#fbcfe8')" class="flower-btn p-2 bg-white rounded-xl border border-pink-100 hover:border-pink-300 shadow-sm transition-all focus:outline-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="25" fill="#f472b6"/><circle cx="50" cy="50" r="15" fill="#fbcfe8"/><circle cx="50" cy="50" r="8" fill="#fef08a"/></svg>
+                </button>
+            </div>
+
+            <button id="btn-next-game2" disabled onclick="goToPage('page-game2')" class="w-full bg-slate-300 text-white font-semibold py-4 px-6 rounded-2xl transition-all cursor-not-allowed flex items-center justify-center gap-2">
+                <span>Ikat Buket & Lanjut Game 2</span>
+                <i data-lucide="lock" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+
+        <div id="page-game2" class="glass-card rounded-3xl p-6 md:p-8 text-center hidden opacity-0 transition-all duration-700 transform translate-y-10">
+            <h2 class="text-xs font-semibold tracking-widest text-pink-500 uppercase mb-1">MINI GAME 2</h2>
+            <h1 class="text-3xl font-cursive text-pink-700 font-bold mb-2">Seberapa Ingat Kamu? 🤔</h1>
+            <p class="text-xs md:text-sm text-gray-600 mb-6">
+                Jawab teka-teki kecil ini dengan benar. Jangan sampai salah pilih ya sayang!
+            </p>
+
+            <div class="bg-white/60 rounded-2xl p-5 border border-pink-100 mb-6 text-left shadow-inner">
+                <h3 class="font-semibold text-pink-800 text-sm md:text-base mb-4 flex gap-2">
+                    <i data-lucide="help-circle" class="text-pink-500 shrink-0"></i>
+                    <span>Kapan tanggal monthsary kita bb? 🤭</span>
+                </h3>
+                
+                <div class="space-y-3">
+                    <button onclick="checkQuizAnswer(0, this)" class="quiz-option w-full bg-white hover:bg-pink-50 text-gray-700 text-sm font-medium p-3.5 rounded-xl border border-pink-100 text-left transition-all flex justify-between items-center group">
+                        <span>A. 15 Januari</span>
+                        <i data-lucide="circle" class="w-4 h-4 text-gray-300"></i>
+                    </button>
+                    <button onclick="checkQuizAnswer(1, this)" class="quiz-option w-full bg-white hover:bg-pink-50 text-gray-700 text-sm font-medium p-3.5 rounded-xl border border-pink-100 text-left transition-all flex justify-between items-center group">
+                        <span>B. 27 Juni</span>
+                        <i data-lucide="circle" class="w-4 h-4 text-gray-300"></i>
+                    </button>
+                    <button onclick="checkQuizAnswer(0, this)" class="quiz-option w-full bg-white hover:bg-pink-50 text-gray-700 text-sm font-medium p-3.5 rounded-xl border border-pink-100 text-left transition-all flex justify-between items-center group">
+                        <span>C. 10 November</span>
+                        <i data-lucide="circle" class="w-4 h-4 text-gray-300"></i>
+                    </button>
+                </div>
+                <p id="quiz-feedback" class="mt-4 text-xs font-bold text-center hidden"></p>
+            </div>
+
+            <button id="btn-next-game3" disabled onclick="goToPage('page-game3')" class="w-full bg-slate-300 text-white font-semibold py-4 px-6 rounded-2xl transition-all cursor-not-allowed flex items-center justify-center gap-2">
+                <span>Lanjut ke Game Terakhir (Locked)</span>
+                <i data-lucide="lock" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+
+        <div id="page-game3" class="glass-card rounded-3xl p-6 md:p-8 text-center hidden opacity-0 transition-all duration-700 transform translate-y-10">
+            <h2 class="text-xs font-semibold tracking-widest text-pink-500 uppercase mb-1">MINI GAME 3</h2>
+            <h1 class="text-3xl font-cursive text-pink-700 font-bold mb-2">Pertanyaan Terakhir... 💖</h1>
+            <p class="text-xs md:text-sm text-gray-600 mb-8">
+                Kamu sayang gak sama aku? Jawab yang jujur yaaa!
+            </p>
+
+            <div class="relative min-h-[150px] flex items-center justify-center gap-4">
+                <button onclick="answerGame3(true)" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold py-3 px-8 rounded-2xl shadow-md transform active:scale-95 transition-all text-sm md:text-base">
+                    Sayang Banget! 🥰
+                </button>
+                <button id="btn-no-game3" onmouseover="moveNoButton()" onclick="moveNoButton()" class="absolute md:static bg-gray-400 text-white font-medium py-3 px-6 rounded-2xl transition-all duration-200 text-sm">
+                    Gak 😜
+                </button>
+            </div>
+        </div>
+
+
+        <div id="page-letter" class="glass-card rounded-3xl p-6 md:p-8 hidden opacity-0 transition-all duration-700 transform translate-y-10 shadow-2xl relative overflow-hidden">
+            
+            <div class="absolute -top-6 -left-6 w-20 h-20 opacity-30">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-pink-500"><circle cx="50" cy="50" r="30" /></svg>
+            </div>
+            <div class="absolute -bottom-6 -right-6 w-20 h-20 opacity-30">
+                <svg viewBox="0 0 100 100" class="w-full h-full fill-rose-400"><circle cx="50" cy="50" r="30" /></svg>
+            </div>
+
+            <div class="text-center border-b border-pink-100 pb-4 mb-5 relative z-10">
+                <span class="text-xs font-semibold tracking-widest text-pink-500 uppercase">27 Juni 2026</span>
+                <h1 class="text-4xl font-cursive text-pink-700 font-bold">Happy Monthsary!</h1>
+                <div class="flex items-center justify-center gap-1 mt-1">
+                    <i data-lucide="heart" class="w-4 h-4 fill-pink-500 text-pink-500"></i>
+                    <span class="text-xs font-medium text-pink-600">Aku ingin selalu bersamamu</span>
+                    <i data-lucide="heart" class="w-4 h-4 fill-pink-500 text-pink-500"></i>
+                </div>
+            </div>
+
+            <div class="custom-scroll max-h-[300px] overflow-y-auto pr-2 text-gray-700 text-sm md:text-base leading-relaxed space-y-4 mb-6 text-justify relative z-10">
+                <p>Hai Sayangku, pacar tercantikku yang paling aku sayang... ❤️</p>
+                <p>Pertama-tama, coba lihat deh buket bunga <strong>Thumbelina</strong> buatanmu di atas tadi. Indah banget kan? Di balik bentuknya yang mungil dan imut, bunga Thumbelina itu melambangkan kebahagiaan murni, kesabaran, dan keindahan yang mekar dalam kesederhanaan. Persis kayak perjalanan kita selama ini.</p>
+                <p>Hari ini, <strong>27 Juni 2026</strong>, kita resmi merayakan monthsary kita lagi. Aku mau jujur sama kamu. Terkadang aku mikir, gimana ya jadinya hidupku kalau hari itu takdir gak mempertemukan aku sama kamu? Mungkin duniaku bakal biasa-biasa aja, datar, gak penuh warna-warni cerah kayak bunga yang kamu suka ini.</p>
+                <p>Makasih banyak ya sayang, udah jadi manusia paling sabar sedunia buat aku. Makasih udah selalu dengerin keluh kesahku, udah mau nemenin aku di masa-masa seru maupun sulit. Setiap tawa kecil kamu, cemberutnya kamu saat ngambek gemes, sampai cara kamu menatap aku... semuanya selalu jadi bagian terbaik di hari-hariku.</p>
+                <p>Aku bikin kodingan halaman web ini khusus untuk kamu, karena aku tahu kadang aku kaku kalau ngomong langsung. Tapi lewat kodingan ini, aku pengen kamu tahu kalau setiap baris kodenya ditulis pakai rasa sayang aku yang sangat besar ke kamu.</p>
+                <p>Semoga di hari monthsary kita ini, hubungan kita makin erat, makin saling mengerti, dan terus mekar lebih cantik dari hari kemarin. Aku sayang banget sama kamu, hari ini, besok, lusa, dan seterusnya.</p>
+                <p class="font-cursive text-right text-2xl text-pink-600 font-bold pt-4">
+                    Dengan segenap cintaku, <br>
+                    Pacarmu yang beruntung (Iqbal Maulana)✨
+                </p>
+            </div>
+
+            <div class="border-t border-pink-100 pt-5 relative z-10">
+                <p class="text-center text-xs font-semibold text-gray-500 mb-3">Kirimkan reaksi manis ke aku:</p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="sendReaction('Peluk Jauh 🫂')" class="reaction-btn bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 font-medium py-2 px-3 rounded-xl text-xs transition-all flex flex-col items-center gap-1 active:scale-95">
+                        <span class="text-lg">🫂</span>
+                        <span>Peluk Jauh</span>
+                    </button>
+                    <button onclick="sendReaction('I Love You Too ❤️')" class="reaction-btn bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 font-medium py-2 px-3 rounded-xl text-xs transition-all flex flex-col items-center gap-1 active:scale-95">
+                        <span class="text-lg">❤️</span>
+                        <span>Love You Too</span>
+                    </button>
+                    <button onclick="sendReaction('Terharu Bgt 🥺')" class="reaction-btn bg-pink-50 hover:bg-pink-100 border border-pink-200 text-pink-700 font-medium py-2 px-3 rounded-xl text-xs transition-all flex flex-col items-center gap-1 active:scale-95">
+                        <span class="text-lg">🥺</span>
+                        <span>Terharu</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="reaction-toast" class="absolute bottom-24 left-1/2 -translate-x-1/2 bg-rose-500 text-white text-xs py-2 px-4 rounded-full shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none z-50 whitespace-nowrap">
+                Pesan terkirim ke WhatsApp-ku! 💖
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-8 mb-4 text-center z-10">
+        <p class="text-xs text-pink-700/60 font-medium flex items-center justify-center gap-1">
+            <span>Dibuat dengan segenap cinta khusus untukmu</span>
+            <i data-lucide="heart" class="w-3.5 h-3.5 fill-pink-500/60 text-pink-500/60"></i>
+        </p>
+    </footer>
+
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // STATE MANAGEMENT
+        let currentProgress = 0;
+        const totalRequiredFlowers = 6;
+        let isMusicPlaying = false;
+        let audioCtx = null;
+        let musicInterval = null;
+
+        const flowerMessages = [
+            "Bunga pertama... Terima kasih selalu sabar meladeni sifatku 🌸",
+            "Bunga kedua... Senyumanmu adalah hal terindah yang pernah kulihat 🌻",
+            "Bunga ketiga... Bersamamu selalu membuat hari-hariku tenang 🌼",
+            "Bunga keempat... Terima kasih selalu ada bahkan di hari terberatku 💖",
+            "Bunga kelima... Aku bersyukur bisa mengenal orang sehebat kamu 💕",
+            "Bunga keenam... Buket ini lengkap, sama seperti hatiku yang utuh bersamamu 💐"
+        ];
+
+        // FUNGSI NAVIGASI HALAMAN
+        function goToPage(pageId) {
+            const pages = ['page-welcome', 'page-game1', 'page-game2', 'page-game3', 'page-letter'];
+            
+            pages.forEach(id => {
+                const p = document.getElementById(id);
+                if (p && !p.classList.contains('hidden')) {
+                    p.classList.add('opacity-0', 'scale-90', '-translate-y-10');
+                    setTimeout(() => {
+                        p.classList.add('hidden');
+                        
+                        const targetPage = document.getElementById(pageId);
+                        if (targetPage) {
+                            targetPage.classList.remove('hidden');
+                            setTimeout(() => {
+                                targetPage.classList.remove('opacity-0', 'scale-90', 'translate-y-10', '-translate-y-10');
+                            }, 50);
+                        }
+                    }, 400);
+                }
+            });
+
+            if (pageId === 'page-game1' && !isMusicPlaying) {
+                toggleMusicBox();
+            }
+        }
+
+        // ENGINE GAME 1: MERAKIT BUNGA
+        function addFlower(type, outerColor, innerColor) {
+            if (currentProgress >= totalRequiredFlowers) return;
+
+            currentProgress++;
+            playChime(440 + (currentProgress * 80));
+
+            const container = document.getElementById('bouquet-flowers-container');
+            const placeholder = document.getElementById('bouquet-placeholder');
+            if (placeholder) placeholder.style.display = 'none';
+
+            const angles = [0, -30, 30, -60, 60, -15, 15];
+            const angle = angles[currentProgress - 1] || 0;
+            const distanceY = 35 + Math.random() * 20;
+            const distanceX = angle * 1.5;
+
+            const flowerDiv = document.createElement('div');
+            flowerDiv.className = 'absolute bloom-effect pointer-events-none';
+            flowerDiv.style.left = `calc(50% + ${distanceX}px - 20px)`;
+            flowerDiv.style.bottom = `${distanceY + 50}px`;
+            flowerDiv.style.width = '44px';
+            flowerDiv.style.height = '44px';
+
+            flowerDiv.innerHTML = `
+                <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">
+                    <circle cx="50" cy="50" r="28" fill="${outerColor}" opacity="0.8" />
+                    <circle cx="50" cy="50" r="20" fill="${innerColor}" />
+                    <circle cx="50" cy="50" r="9" fill="#fef08a" />
+                    <circle cx="50" cy="50" r="5" fill="#facc15" />
+                </svg>
+            `;
+            container.appendChild(flowerDiv);
+
+            const progressBar = document.getElementById('bouquet-progress');
+            const progressText = document.getElementById('progress-text');
+            const hintText = document.getElementById('hint-text');
+
+            progressBar.style.width = `${(currentProgress / totalRequiredFlowers) * 100}%`;
+            progressText.innerText = `Bunga terkumpul: ${currentProgress}/${totalRequiredFlowers}`;
+            hintText.innerText = flowerMessages[currentProgress - 1];
+            hintText.className = "text-xs font-semibold text-pink-600";
+
+            if (currentProgress === totalRequiredFlowers) {
+                const btnNext = document.getElementById('btn-next-game2');
+                btnNext.removeAttribute('disabled');
+                btnNext.className = "w-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg shadow-pink-200 transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer";
+                btnNext.innerHTML = `<span>Ikat Buket & Lanjut Game 2</span> <i data-lucide="arrow-right" class="w-5 h-5 animate-pulse"></i>`;
+                lucide.createIcons();
+                hintText.innerText = "Wow, buket bunganya cantik banget! ❤️";
+                createSparklesEffect();
+            }
+        }
+
+        // ENGINE GAME 2: KUIS PILIHAN GANDA
+        function checkQuizAnswer(isCorrect, element) {
+            const feedback = document.getElementById('quiz-feedback');
+            const allButtons = document.querySelectorAll('.quiz-option');
+            
+            allButtons.forEach(btn => {
+                btn.className = "quiz-option w-full bg-white text-gray-700 text-sm font-medium p-3.5 rounded-xl border border-pink-100 text-left transition-all flex justify-between items-center group";
+                let icon = btn.querySelector('i');
+                if (icon) {
+                    icon.setAttribute('data-lucide', 'circle');
+                    icon.className = "w-4 h-4 text-gray-300";
+                }
+            });
+
+            if (isCorrect === 1) {
+                element.className = "quiz-option w-full bg-emerald-50 text-emerald-800 text-sm font-semibold p-3.5 rounded-xl border-2 border-emerald-400 text-left transition-all flex justify-between items-center";
+                let icon = element.querySelector('i');
+                if (icon) {
+                    icon.setAttribute('data-lucide', 'check-circle-2');
+                    icon.className = "w-5 h-5 text-emerald-500 fill-emerald-100";
+                }
+                
+                feedback.innerText = "Yaaaay bener banget sayang! Kamu emang yang terbaik! 🥰❤️";
+                feedback.className = "mt-4 text-xs font-bold text-center text-emerald-600";
+                feedback.classList.remove('hidden');
+                playChime(880);
+
+                const btn = document.getElementById('btn-next-game3');
+                btn.removeAttribute('disabled');
+                btn.className = "w-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg shadow-pink-200 transition-all transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer";
+                btn.innerHTML = `<span>Jawaban Benar! Main Game 3</span> <i data-lucide="arrow-right" class="w-5 h-5"></i>`;
+                createSparklesEffect();
+            } else {
+                element.className = "quiz-option w-full bg-rose-50 text-rose-800 text-sm font-medium p-3.5 rounded-xl border-2 border-rose-300 text-left transition-all flex justify-between items-center";
+                let icon = element.querySelector('i');
+                if (icon) {
+                    icon.setAttribute('data-lucide', 'x-circle');
+                    icon.className = "w-5 h-5 text-rose-500 fill-rose-100";
+                }
+
+                feedback.innerText = "Ih salah tahu, masa lupa sih ngambek nih! 😜 Coba pilih lagi!";
+                feedback.className = "mt-4 text-xs font-bold text-center text-rose-500 animate-bounce";
+                feedback.classList.remove('hidden');
+                playChime(250);
+            }
+            lucide.createIcons();
+        }
+
+        // ENGINE GAME 3: TOMBOL KABUR
+        function moveNoButton() {
+            const noBtn = document.getElementById('btn-no-game3');
+            const randomX = Math.random() * (window.innerWidth - 120);
+            const randomY = Math.random() * (window.innerHeight - 60);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '999';
+        }
+
+        function answerGame3(isSayang) {
+            if (isSayang) {
+                playChime(1000);
+                createSparklesEffect();
+                goToPage('page-letter');
+            }
+        }
+
+        // REAKSI WHATSAPP
+        function sendReaction(type) {
+            const toast = document.getElementById('reaction-toast');
+            toast.innerText = `Mengirim "${type}" ke WhatsApp... 💖`;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            
+            createSparklesEffect();
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+
+            let waMessage = "";
+            if (type.includes("Peluk Jauh")) {
+                waMessage = "Hai sayang! Aku baru aja selesai merakit buket bunga Thumbelina digital buatanmu di website. Keren dan gemes bgt! Aku kirim peluk jauh yang super erat buat kamu yaaa dari sini 🫂❤️ Happy Monthsary pacarku sayang!";
+            } else if (type.includes("I Love You Too")) {
+                waMessage = "Aaaaaa sayang! Aku udah baca seluruh surat cinta yang kamu buat. Makasih banyak ya buat kejutan websitenya, aku suka banget! I love you too so much, more than you know! ❤️✨ Happy Monthsary!";
+            } else if (type.includes("Terharu Bgt")) {
+                waMessage = "Sayang... aku bener-bener terharu pas baca surat dari kamu 🥺❤️ Makasih ya udah selalu sabar, sayang, dan selalu ada buat aku sampai sekarang. Happy monthsary sayangku, semoga kita bisa sama-sama terus ya!";
+            } else {
+                waMessage = `Sayang, aku suka banget websitenya! Reaksiku: ${type} ❤️`;
+            }
+
+            const waNumber = "6281532085703";
+            const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodeURIComponent(waMessage)}`;
+
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 1200);
+        }
+
+        // EFEK CONFETTI
+        function createSparklesEffect() {
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.className = 'fixed bg-yellow-400 rounded-full pointer-events-none z-50 animate-ping';
+                const size = Math.random() * 8 + 4;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 100}vw`;
+                p.style.top = `${Math.random() * 100}vh`;
+                p.style.opacity = Math.random();
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1200);
+            }
+        }
+
+        // AUDIO ENGINE
+        const musicToggleBtn = document.getElementById('music-toggle');
+        musicToggleBtn.addEventListener('click', () => { toggleMusicBox(); });
+
+        function toggleMusicBox() {
+            if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+
+            if (isMusicPlaying) {
+                clearInterval(musicInterval);
+                isMusicPlaying = false;
+                musicToggleBtn.innerHTML = `<i data-lucide="music-4" class="w-6 h-6 text-gray-400"></i><span class="text-xs font-semibold ml-2 text-gray-500 hidden md:inline">Putar Musik Box</span>`;
+            } else {
+                playMelody();
+                isMusicPlaying = true;
+                musicToggleBtn.innerHTML = `<i data-lucide="music" class="w-6 h-6 text-rose-600 animate-pulse"></i><span class="text-xs font-semibold ml-2 text-rose-600 hidden md:inline">Musik Menyala ✨</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function playChime(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+
+        const notes = [
+            523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 392.00,
+            440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 587.33, 783.99
+        ];
+        let noteIndex = 0;
+
+        function playMelody() {
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            musicInterval = setInterval(() => {
+                const freq = notes[noteIndex];
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.8);
+
+                if (noteIndex % 4 === 0) {
+                    const bassOsc = audioCtx.createOscillator();
+                    const bassGain = audioCtx.createGain();
+                    bassOsc.type = 'triangle';
+                    bassOsc.frequency.setValueAtTime(freq / 2, audioCtx.currentTime);
+                    bassGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    bassGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+                    bassOsc.connect(bassGain);
+                    bassGain.connect(audioCtx.destination);
+                    bassOsc.start();
+                    bassOsc.stop(audioCtx.currentTime + 1.5);
+                }
+                noteIndex = (noteIndex + 1) % notes.length;
+            }, 600);
+        }
+
+        // CANVAS ANIMASI KELOPAK
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+        let canvasWidth = window.innerWidth;
+        let canvasHeight = window.innerHeight;
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+
+        window.addEventListener('resize', () => {
+            canvasWidth = window.innerWidth;
+            canvasHeight = window.innerHeight;
+            canvas.width = canvasWidth;
+            canvas.height = canvasHeight;
+        });
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvasWidth;
+                this.y = Math.random() * -canvasHeight - 20;
+                this.size = Math.random() * 8 + 6;
+                this.speedX = Math.random() * 1.5 - 0.5;
+                this.speedY = Math.random() * 1.2 + 0.8;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 1.5 - 0.75;
+                const colors = ['#f472b6', '#fbcfe8', '#fda4af', '#fecaca', '#ffe4e6'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.4 + 0.5;
+            }
+            update() {
+                this.x += this.speedX + Math.sin(this.y / 30) * 0.5;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+                if (this.y > canvasHeight + 20) {
+                    this.y = -20;
+                    this.x = Math.random() * canvasWidth;
+                    this.speedY = Math.random() * 1.2 + 0.8;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-this.size, -this.size, -this.size, this.size, 0, this.size);
+                ctx.bezierCurveTo(this.size, this.size, this.size, -this.size, 0, 0);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const petalsArray = [];
+        const maxPetals = 40;
+        for (let i = 0; i < maxPetals; i++) { petalsArray.push(new Petal()); }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+            petalsArray.forEach(petal => {
+                petal.update();
+                petal.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+    </script>
+</body>
+</html>
